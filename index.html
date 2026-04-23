@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORTOPECTUS | Clínica Integral y Estética Torácica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f6f7f9;
+    --light-gray: #eef0f4;
+    --border: #e4e7ee;
+    --text-muted: #8a90a2;
+    --text-secondary: #4f566b;
+    --text-primary: #111827;
+    --blue: #1d4ed8;
+    --blue-mid: #2563eb;
+    --blue-light: #eff4ff;
+    --blue-dark: #1e3a8a;
+    --blue-accent: #3b82f6;
+    --gold: #f59e0b;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 26px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.07), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 16px 48px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-blue: 0 8px 32px rgba(29,78,216,0.22);
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── SVG ICON SYSTEM ── */
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon svg {
+    display: block;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: box-shadow 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 400; font-size: 1.25rem;
+    color: var(--text-primary); text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-logo-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.88rem; font-weight: 500;
+    color: var(--text-secondary); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .btn-primary {
+    background: var(--blue); color: white;
+    border: none; border-radius: 50px;
+    padding: 0.6rem 1.4rem;
+    font-family: var(--font-body); font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 7px;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-blue);
+  }
+  .btn-white {
+    background: white; color: var(--blue);
+    border: none; border-radius: 50px;
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .btn-ghost {
+    background: transparent; color: white;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 50px; padding: 0.85rem 2rem;
+    font-family: var(--font-body); font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    max-width: 1180px; margin: 0 auto;
+    padding: 5rem 2.5rem 4rem;
+  }
+  .hero-rating {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--off-white); border: 1px solid var(--border);
+    border-radius: 50px; padding: 0.4rem 1rem;
+    margin-bottom: 1.6rem;
+  }
+  .hero-rating-stars { display: flex; gap: 2px; }
+  .hero-rating-stars svg { color: var(--gold); }
+  .hero-rating-text { font-size: 0.82rem; color: var(--text-secondary); font-weight: 500; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4.5vw, 3.6rem);
+    font-weight: 400; line-height: 1.12;
+    color: var(--text-primary);
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue);
+  }
+  .hero p {
+    font-size: 1rem; color: var(--text-secondary);
+    line-height: 1.75; max-width: 430px;
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.8rem; flex-wrap: wrap;
+  }
+  .btn-play {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.88rem; font-weight: 500;
+    color: var(--text-primary); text-decoration: none;
+    background: none; border: none; cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .play-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--light-gray); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .btn-play:hover .play-icon { background: var(--blue-light); }
+  .hero-social-proof {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .avatar-stack { display: flex; }
+  .avatar-placeholder {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2.5px solid white;
+    margin-left: -8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.68rem; font-weight: 700;
+  }
+  .avatar-placeholder:first-child { margin-left: 0; }
+  .social-proof-text strong {
+    display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-primary);
+  }
+  .social-proof-text span {
+    font-size: 0.78rem; color: var(--text-muted);
+  }
+
+  .hero-image-wrap {
+    position: relative; border-radius: var(--radius-xl);
+    overflow: hidden; aspect-ratio: 4/4.6;
+    box-shadow: var(--shadow-lg);
+  }
+  .hero-image-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero-badge {
+    position: absolute; bottom: 1.8rem; left: 1.8rem;
+    background: white; border-radius: var(--radius-lg);
+    padding: 1rem 1.2rem; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-badge-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .hero-badge-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--text-primary);
+  }
+  .hero-badge-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; background: var(--off-white);
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    overflow: hidden; max-width: 1180px;
+    margin: 0 auto 4rem;
+  }
+  .stat-item {
+    background: var(--off-white); padding: 1.8rem 2rem; text-align: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item-icon {
+    display: flex; justify-content: center; margin-bottom: 0.6rem; color: var(--blue);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem; font-weight: 400; color: var(--text-primary);
+    line-height: 1; letter-spacing: -0.02em;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+  /* ── CONSULTATION STRIP ── */
+  .consult-strip {
+    background: var(--off-white);
+    border-radius: var(--radius-xl);
+    max-width: 1180px; margin: 0 auto 3rem;
+    padding: 2rem 2.5rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .consult-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  .consult-header-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .consult-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem; font-weight: 400; letter-spacing: -0.01em;
+  }
+  .consult-form-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 1rem; align-items: end; margin-bottom: 1.4rem;
+  }
+  .form-field label {
+    display: block; font-size: 0.76rem;
+    color: var(--text-muted); font-weight: 600;
+    margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .form-field input, .form-field select {
+    width: 100%; padding: 0.7rem 1rem;
+    border: 1px solid var(--border); border-radius: var(--radius-md);
+    font-family: var(--font-body); font-size: 0.88rem;
+    color: var(--text-primary); background: white;
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-field input:focus, .form-field select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(29,78,216,0.1);
+  }
+  .consult-footer {
+    display: flex; align-items: center; gap: 1.5rem;
+    border-top: 1px solid var(--border); padding-top: 1rem;
+  }
+  .consult-stat-num {
+    font-family: var(--font-display);
+    font-size: 1.5rem; font-weight: 400; color: var(--text-primary); letter-spacing: -0.02em;
+  }
+  .consult-stat-label { font-size: 0.83rem; color: var(--text-muted); }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 5rem 2.5rem; max-width: 1180px; margin: 0 auto; }
+  .section-full { padding: 5rem 2.5rem; background: var(--off-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section-full-inner { max-width: 1180px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.76rem; font-weight: 700;
+    color: var(--blue); text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .section-label-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+  }
+
+  /* ── WHY CHOOSE US ── */
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .why-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 400; line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.2rem;
+  }
+  .why-point {
+    display: flex; gap: 1.2rem; margin-bottom: 1.8rem;
+    padding-bottom: 1.8rem; border-bottom: 1px solid var(--border);
+  }
+  .why-point:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .why-num-wrap {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 800; flex-shrink: 0; margin-top: 1px;
+    letter-spacing: 0.02em;
+  }
+  .why-point-title {
+    font-weight: 600; font-size: 0.95rem;
+    color: var(--text-primary); margin-bottom: 0.35rem;
+  }
+  .why-point-desc { font-size: 0.87rem; color: var(--text-secondary); line-height: 1.65; }
+
+  .why-image-wrap { position: relative; }
+  .why-main-img {
+    width: 100%; aspect-ratio: 4/4.8;
+    border-radius: var(--radius-xl); overflow: hidden;
+    background: linear-gradient(135deg, #dce8ff, #b8ccff);
+    box-shadow: var(--shadow-lg);
+  }
+  .why-main-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .doctors-card {
+    position: absolute; bottom: -1.5rem; left: -1.8rem;
+    background: white; border-radius: var(--radius-lg);
+    padding: 1.1rem 1.3rem; box-shadow: var(--shadow-lg);
+    min-width: 210px; border: 1px solid var(--border);
+  }
+  .doctors-card-title {
+    font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.7rem;
+  }
+  .doctor-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+  }
+  .doctor-item:last-of-type { border-bottom: none; }
+  .doctor-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.7rem; font-weight: 700; flex-shrink: 0;
+  }
+  .doctor-name { font-size: 0.83rem; font-weight: 600; color: var(--text-primary); }
+  .doctor-spec { font-size: 0.73rem; color: var(--text-muted); }
+  .doctors-card-link {
+    display: block; text-align: center; margin-top: 0.9rem;
+    font-size: 0.79rem; color: var(--blue); font-weight: 600;
+    text-decoration: none; letter-spacing: -0.01em;
+  }
+
+  /* ── SERVICES GRID ── */
+  .services-header { text-align: center; margin-bottom: 3rem; }
+  .services-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    font-weight: 400; line-height: 1.18;
+    letter-spacing: -0.02em; max-width: 520px; margin: 0 auto;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  .service-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.8rem;
+    transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+    cursor: pointer;
+  }
+  .service-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+    border-color: var(--blue-accent);
+  }
+  .service-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.1rem;
+    transition: background 0.2s;
+  }
+  .service-card:hover .service-icon { background: var(--blue); color: white; }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 400;
+    color: var(--text-primary); margin-bottom: 0.55rem;
+    letter-spacing: -0.01em;
+  }
+  .service-card p {
+    font-size: 0.84rem; color: var(--text-secondary); line-height: 1.65;
+    margin-bottom: 1.2rem;
+  }
+  .service-link {
+    font-size: 0.83rem; font-weight: 600; color: var(--blue);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    letter-spacing: -0.01em;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 9px; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .about-img {
+    border-radius: var(--radius-xl); overflow: hidden;
+    aspect-ratio: 4/4.4; background: linear-gradient(135deg, #e8f0fe, #c5d8ff);
+    box-shadow: var(--shadow-lg);
+  }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.7rem);
+    font-weight: 400; line-height: 1.18;
+    letter-spacing: -0.02em; margin-bottom: 2rem;
+  }
+  .about-point {
+    display: flex; gap: 1rem; margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--border);
+  }
+  .about-point:last-of-type { border-bottom: none; }
+  .about-icon-wrap {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .about-point-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .about-point-desc { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── FEATURES 3x2 ── */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    margin-top: 2.8rem;
+  }
+  .feature-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.6rem;
+    transition: box-shadow 0.2s;
+  }
+  .feature-card:hover { box-shadow: var(--shadow-md); }
+  .feature-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--blue-light); color: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 400; margin-bottom: 0.45rem; letter-spacing: -0.01em;
+  }
+  .feature-card p { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  .how-header { text-align: center; margin-bottom: 3rem; }
+  .how-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    font-weight: 400; letter-spacing: -0.02em;
+    max-width: 540px; margin: 0 auto;
+  }
+  .how-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  }
+  .how-step { position: relative; }
+  .how-step-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .how-step h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem; font-weight: 400; margin-bottom: 0.5rem; letter-spacing: -0.01em;
+  }
+  .how-step p { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.2rem; }
+  .how-step-img {
+    border-radius: var(--radius-lg); overflow: hidden;
+    aspect-ratio: 16/10; background: var(--light-gray);
+  }
+  .how-step-img img { width: 100%; height: 100%; object-fit: cover; }
+  .how-step-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #eff4ff, #dce8ff);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue); opacity: 0.4;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-header { text-align: center; margin-bottom: 3rem; }
+  .testimonials-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    font-weight: 400; letter-spacing: -0.02em;
+    max-width: 520px; margin: 0 auto;
+  }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  }
+  .testimonial-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .testimonial-card:hover { box-shadow: var(--shadow-md); }
+  .testimonial-header-row {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 0.9rem;
+  }
+  .testimonial-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+  }
+  .testimonial-name { font-weight: 600; font-size: 0.88rem; }
+  .testimonial-specialty { font-size: 0.75rem; color: var(--text-muted); }
+  .testimonial-text {
+    font-size: 0.84rem; color: var(--text-secondary);
+    line-height: 1.7; margin-bottom: 0.9rem;
+  }
+  .testimonial-stars { display: flex; gap: 2px; color: var(--gold); }
+
+  /* ── BLOG ── */
+  .blog-header { text-align: center; margin-bottom: 3rem; }
+  .blog-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    font-weight: 400; letter-spacing: -0.02em;
+    max-width: 520px; margin: 0 auto;
+  }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .blog-card {
+    border-radius: var(--radius-lg); overflow: hidden;
+    border: 1px solid var(--border); background: white;
+    transition: box-shadow 0.25s, transform 0.25s;
+    cursor: pointer;
+  }
+  .blog-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .blog-img {
+    aspect-ratio: 16/9; overflow: hidden;
+    background: linear-gradient(135deg, #dce8ff, #b8d0ff);
+  }
+  .blog-img img { width: 100%; height: 100%; object-fit: cover; }
+  .blog-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue); opacity: 0.3;
+  }
+  .blog-content { padding: 1.4rem; }
+  .blog-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--blue-light); color: var(--blue);
+    border-radius: 50px; padding: 0.25rem 0.75rem;
+    font-size: 0.73rem; font-weight: 700;
+    margin-bottom: 0.75rem; letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .blog-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem; font-weight: 400; line-height: 1.35;
+    color: var(--text-primary); margin-bottom: 0.5rem; letter-spacing: -0.01em;
+  }
+  .blog-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, var(--blue-accent) 100%);
+    padding: 6rem 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-inner {
+    max-width: 680px; margin: 0 auto; text-align: center;
+    position: relative; z-index: 1;
+  }
+  .cta-inner h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 400; color: white; line-height: 1.16;
+    margin-bottom: 1rem; letter-spacing: -0.02em;
+  }
+  .cta-inner p {
+    color: rgba(255,255,255,0.72); font-size: 1rem; margin-bottom: 2.5rem; line-height: 1.7;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-contacts {
+    margin-top: 3.5rem; display: flex; gap: 3rem;
+    justify-content: center; flex-wrap: wrap;
+  }
+  .cta-contact-item {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.72); font-size: 0.87rem;
+  }
+  .cta-contact-icon { color: rgba(255,255,255,0.5); flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-primary); color: rgba(255,255,255,0.65);
+    padding: 4rem 2.5rem 2rem;
+  }
+  .footer-inner { max-width: 1180px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand p {
+    font-size: 0.85rem; line-height: 1.7; margin-top: 1rem;
+    max-width: 260px;
+  }
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px;
+    color: white; font-family: var(--font-display);
+    font-weight: 400; font-size: 1.1rem; text-decoration: none; letter-spacing: -0.01em;
+  }
+  .footer-logo-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-col h4 {
+    color: white; font-size: 0.86rem; font-weight: 600;
+    margin-bottom: 1.2rem; letter-spacing: 0.02em;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.65rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 2.5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero, .why-grid, .about-grid { grid-template-columns: 1fr; }
+    .hero-image-wrap { aspect-ratio: 16/10; }
+    .services-grid, .features-grid, .testimonials-grid,
+    .blog-grid, .how-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .consult-form-row { grid-template-columns: 1fr 1fr; }
+    .why-image-wrap { order: -1; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .features-grid, .testimonials-grid,
+    .blog-grid, .how-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .consult-form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+    </div>
+    ORTOPECTUS
+  </a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#casos">Casos</a></li>
+  </ul>
+  <a href="#contacto" class="btn-primary">
+    Agendar Consulta
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-rating">
+      <div class="hero-rating-stars">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <span class="hero-rating-text">5.0 · 247 pacientes</span>
+    </div>
+
+    <h1>Especialistas en Cirugía Torácica <em>Integral</em></h1>
+    <p>Manejo integral de deformidades torácicas con las técnicas más innovadoras del mundo y mínima invasión. Resultados que transforman vidas.</p>
+
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        Agendar Valoración
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <button class="btn-play">
+        <span class="play-icon">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </span>
+        Ver Procedimientos
+      </button>
+    </div>
+
+    <div class="hero-social-proof">
+      <div class="avatar-stack">
+        <div class="avatar-placeholder" style="background:linear-gradient(135deg,#667eea,#764ba2)">JR</div>
+        <div class="avatar-placeholder" style="background:linear-gradient(135deg,#f093fb,#f5576c)">MC</div>
+        <div class="avatar-placeholder" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">AS</div>
+        <div class="avatar-placeholder" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">LP</div>
+      </div>
+      <div class="social-proof-text">
+        <strong>500+ Procedimientos</strong>
+        <span>Pacientes tratados exitosamente</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80" 
+         alt="Cirujano ORTOPECTUS"
+         onerror="this.style.display='none'">
+    <div class="hero-badge">
+      <div class="hero-badge-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <div>
+        <div class="hero-badge-num">98%</div>
+        <div class="hero-badge-label">Satisfacción del paciente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONSULTATION STRIP ── -->
+<div class="container" style="padding-bottom:3rem">
+  <div class="consult-strip">
+    <div class="consult-header">
+      <div class="consult-header-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Solicitar Valoración</h2>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+        <div style="display:flex;gap:2px;color:var(--gold)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span style="font-size:0.8rem;color:var(--text-muted)">5.0 (247 Reseñas)</span>
+      </div>
+    </div>
+    <div class="consult-form-row">
+      <div class="form-field">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre completo">
+      </div>
+      <div class="form-field">
+        <label>Especialidad</label>
+        <select>
+          <option>Pectus Excavatum</option>
+          <option>Pectus Carinatum</option>
+          <option>Síndrome de Poland</option>
+          <option>Trauma Torácico</option>
+          <option>Remodelación Costal</option>
+          <option>Hiperhidrosis</option>
+          <option>Tumores de Pared</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Ciudad / País</label>
+        <input type="text" placeholder="Tu ciudad">
+      </div>
+      <a href="#contacto" class="btn-primary" style="height:42px;white-space:nowrap">
+        Enviar
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="consult-footer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+        <polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+      <span class="consult-stat-num">500+</span>
+      <span class="consult-stat-label">Procedimientos realizados con éxito</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── STATS BAR ── -->
+<div class="container" style="padding-bottom:4.5rem">
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-item-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Procedimientos Realizados</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Años de Experiencia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Satisfacción del Paciente</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-item-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <div class="stat-num">12</div>
+      <div class="stat-label">Técnicas Especializadas</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WHY CHOOSE US ── -->
+<section class="section" id="nosotros">
+  <div class="why-grid">
+    <div class="why-content">
+      <span class="section-label">
+        <span class="section-label-dot"></span>
+        Por qué elegirnos
+      </span>
+      <h2>Líderes en cirugía torácica integral y estética</h2>
+      <div class="why-point">
+        <div class="why-num-wrap">01</div>
+        <div>
+          <div class="why-point-title">Equipo Subespecializado</div>
+          <div class="why-point-desc">Cirujanos con entrenamiento internacional exclusivo en deformidades torácicas y técnicas de mínima invasión reconocidas mundialmente.</div>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-num-wrap">02</div>
+        <div>
+          <div class="why-point-title">Tecnología de Vanguardia</div>
+          <div class="why-point-desc">Planificación 3D por TAC, sistemas de fijación en titanio MatrixRib, cirugía videoasistida VATS y técnica de Nuss modificada.</div>
+        </div>
+      </div>
+      <div class="why-point">
+        <div class="why-num-wrap">03</div>
+        <div>
+          <div class="why-point-title">Resultados Comprobados</div>
+          <div class="why-point-desc">Más de 500 procedimientos exitosos con seguimiento personalizado pre y postoperatorio para garantizar el mejor resultado.</div>
+        </div>
+      </div>
+      <a href="#equipo" class="btn-primary" style="margin-top:1.8rem">
+        Conocer el Equipo
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <div class="why-image-wrap">
+      <div class="why-main-img">
+        <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=700&q=80" 
+             alt="Equipo quirúrgico ORTOPECTUS"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="doctors-card" id="equipo">
+        <div class="doctors-card-title">Especialistas Disponibles</div>
+        <div class="doctor-item">
+          <div class="doctor-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">DR</div>
+          <div>
+            <div class="doctor-name">Dr. [Nombre]</div>
+            <div class="doctor-spec">Cirugía Torácica</div>
+          </div>
+        </div>
+        <div class="doctor-item">
+          <div class="doctor-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">DM</div>
+          <div>
+            <div class="doctor-name">Dr. [Nombre]</div>
+            <div class="doctor-spec">Cirugía Torácica Pediátrica</div>
+          </div>
+        </div>
+        <a href="#contacto" class="doctors-card-link">Ver Todos los Especialistas →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<div class="section-full" id="especialidades">
+  <div class="section-full-inner">
+    <div class="services-header">
+      <span class="section-label" style="justify-content:center">
+        <span class="section-label-dot"></span>
+        Especialidades
+      </span>
+      <h2>Soluciones integrales para cada patología torácica</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <!-- Lungs / Chest -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.08 3.96C4.68 4.36 4 5.68 4 7v5c0 3.31 2.02 6.16 5 7.4"/>
+            <path d="M17.92 3.96C19.32 4.36 20 5.68 20 7v5c0 3.31-2.02 6.16-5 7.4"/>
+            <path d="M12 2v20"/>
+            <path d="M4 12c2 0 4-1 4-3V7"/>
+            <path d="M20 12c-2 0-4-1-4-3V7"/>
+          </svg>
+        </div>
+        <h3>Pectus Excavatum</h3>
+        <p>Corrección definitiva mediante técnica de Nuss mínimamente invasiva — sin cicatrices visibles, con barra personalizada por TAC 3D.</p>
+        <a href="#" class="service-link">
+          Ver Especialidad
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <!-- Bone / Rib -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.5 2.5a2.5 2.5 0 0 1 0 5L12 14l-6.5 6.5a2.5 2.5 0 0 1-3.54-3.54L8.5 10.5 2 4a2.5 2.5 0 0 1 3.54-3.54L12 7l6-4.5z"/>
+          </svg>
+        </div>
+        <h3>Pectus Carinatum</h3>
+        <p>Tórax en quilla. Solución con ortesis dinámica de compresión o corrección quirúrgica definitiva según severidad y preferencia.</p>
+        <a href="#" class="service-link">
+          Ver Especialidad
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <!-- Microscope / Research -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 22v-5h12v5"/>
+            <path d="M2 22h20"/>
+            <path d="M10 10l-2-2 5-5 2 2"/>
+            <path d="M12 12l4-4"/>
+            <path d="M16 6l2-2a2.83 2.83 0 0 1 4 4l-2 2"/>
+            <circle cx="9" cy="13" r="4"/>
+          </svg>
+        </div>
+        <h3>Síndrome de Poland</h3>
+        <p>Reconstrucción integral de pared torácica y región pectoral con técnicas microquirúrgicas y prótesis de última generación.</p>
+        <a href="#" class="service-link">
+          Ver Especialidad
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <!-- X-Ray / Scan -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M9 9h6M9 12h6M9 15h4"/>
+            <path d="M7 3v18"/>
+          </svg>
+        </div>
+        <h3>Trauma Torácico</h3>
+        <p>Fracturas costales múltiples y esternales. Fijación quirúrgica con sistemas MatrixRib de titanio para restauración anatómica inmediata.</p>
+        <a href="#" class="service-link">
+          Ver Especialidad
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <!-- Sparkles / Aesthetic -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.88 5.76a1 1 0 0 0 .95.69H21l-4.94 3.59a1 1 0 0 0-.36 1.12L17.56 20 12 16.41 6.44 20l1.86-5.84a1 1 0 0 0-.36-1.12L3 9.45h6.17a1 1 0 0 0 .95-.69L12 3z"/>
+          </svg>
+        </div>
+        <h3>Remodelación Costal</h3>
+        <p>Injertos costales para rinoplastia y septumplastia, y remodelación para definición de cintura. Técnica propia, mínima cicatriz.</p>
+        <a href="#" class="service-link">
+          Ver Especialidad
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="service-card fade-up">
+        <div class="service-icon">
+          <!-- Droplet / Sweat -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>
+          </svg>
+        </div>
+        <h3>Hiperhidrosis</h3>
+        <p>Simpatectomía torácica videoasistida (VATS) para hiperhidrosis palmar, axilar y facial. Ambulatorio, resultados permanentes.</p>
+        <a href="#" class="service-link">
+          Ver Especialidad
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── ABOUT / VISION ── -->
+<section class="section">
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80" 
+           alt="Quirófano ORTOPECTUS"
+           onerror="this.style.display='none'">
+    </div>
+    <div class="about-content">
+      <span class="section-label">
+        <span class="section-label-dot"></span>
+        Nuestra Filosofía
+      </span>
+      <h2>Precisión quirúrgica. Resultados que transforman vidas.</h2>
+      <div class="about-point">
+        <div class="about-icon-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="about-point-title">Nuestra Misión</div>
+          <div class="about-point-desc">Brindar manejo integral de deformidades torácicas con las técnicas más innovadoras del mundo y un enfoque completamente centrado en el paciente y su calidad de vida.</div>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="about-icon-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="about-point-title">Nuestra Visión</div>
+          <div class="about-point-desc">Ser el grupo de referencia latinoamericano en cirugía torácica integral y estética, accesible para cada paciente que necesite transformar su diagnóstico.</div>
+        </div>
+      </div>
+      <a href="#especialidades" class="btn-primary" style="margin-top:1.8rem">
+        Nuestras Especialidades
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<div class="section-full">
+  <div class="section-full-inner">
+    <div style="text-align:center">
+      <span class="section-label" style="justify-content:center">
+        <span class="section-label-dot"></span>
+        Tecnología
+      </span>
+      <h2 style="font-family:var(--font-display);font-size:clamp(2rem,3.5vw,2.6rem);font-weight:400;letter-spacing:-0.02em;margin-bottom:0.6rem">Innovación que transforma resultados</h2>
+      <p style="color:var(--text-secondary);font-size:0.95rem;max-width:500px;margin:0 auto">Combinamos las técnicas más avanzadas del mundo con un enfoque de mínima invasión</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <!-- Screw / Hardware -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <h3>Técnica NUSS Modificada</h3>
+        <p>Corrección Pectus Excavatum sin cicatrices visibles. Barra personalizada por reconstrucción TAC tridimensional.</p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <!-- 3D Box -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <h3>Planificación TAC 3D</h3>
+        <p>Diseño preoperatorio con modelo tridimensional del tórax para precisión milimétrica en cada procedimiento.</p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <!-- Video / Camera -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"/>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+          </svg>
+        </div>
+        <h3>Cirugía VATS</h3>
+        <p>Videoasistida, incisiones de 5mm, visión magnificada, alta hospitalaria en 24 horas. Mínima invasión real.</p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <!-- Settings / Gear -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          </svg>
+        </div>
+        <h3>Fijación con Titanio</h3>
+        <p>Sistemas MatrixRib y DePuy Synthes para estabilización definitiva de fracturas costales complejas.</p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <!-- Clipboard -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+            <line x1="9" y1="12" x2="15" y2="12"/>
+            <line x1="9" y1="16" x2="13" y2="16"/>
+          </svg>
+        </div>
+        <h3>Seguimiento Integral</h3>
+        <p>Acompañamiento completo pre y postoperatorio. Protocolo de recuperación personalizado para cada paciente.</p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <!-- Globe / Network -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <h3>Red de Especialistas</h3>
+        <p>Coordinación multidisciplinaria con neumología, radiología intervencionista y rehabilitación torácica.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section" id="casos">
+  <div class="how-header">
+    <span class="section-label" style="justify-content:center">
+      <span class="section-label-dot"></span>
+      El Proceso
+    </span>
+    <h2>Tu camino hacia el resultado, paso a paso</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step fade-up">
+      <div class="how-step-num">1</div>
+      <h3>Valoración Inicial</h3>
+      <p>Evaluación clínica completa con imágenes diagnósticas, TAC 3D y planificación personalizada del procedimiento.</p>
+      <div class="how-step-img">
+        <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=500&q=80" 
+             alt="Valoración"
+             onerror="this.parentElement.innerHTML='<div class=\'how-step-img-placeholder\'><svg width=\'36\' height=\'36\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><path d=\'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\'/></svg></div>'">
+      </div>
+    </div>
+    <div class="how-step fade-up">
+      <div class="how-step-num" style="background:var(--text-primary)">2</div>
+      <h3>Plan Quirúrgico</h3>
+      <p>Diseño personalizado de la técnica, simulación del resultado esperado y preparación completa del paciente.</p>
+      <div class="how-step-img">
+        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500&q=80" 
+             alt="Plan"
+             onerror="this.parentElement.innerHTML='<div class=\'how-step-img-placeholder\'><svg width=\'36\' height=\'36\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/><line x1=\'9\' y1=\'9\' x2=\'15\' y2=\'9\'/><line x1=\'9\' y1=\'12\' x2=\'15\' y2=\'12\'/></svg></div>'">
+      </div>
+    </div>
+    <div class="how-step fade-up">
+      <div class="how-step-num">3</div>
+      <h3>Procedimiento y Recuperación</h3>
+      <p>Cirugía de precisión con técnicas de mínima invasión y seguimiento postoperatorio hasta recuperación total.</p>
+      <div class="how-step-img">
+        <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=500&q=80" 
+             alt="Recuperación"
+             onerror="this.parentElement.innerHTML='<div class=\'how-step-img-placeholder\'><svg width=\'36\' height=\'36\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><path d=\'M22 12h-4l-3 9L9 3l-3 9H2\'/></svg></div>'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<div class="section-full">
+  <div class="section-full-inner">
+    <div class="testimonials-header">
+      <span class="section-label" style="justify-content:center">
+        <span class="section-label-dot"></span>
+        Testimonios
+      </span>
+      <h2>Lo que dicen nuestros pacientes</h2>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-header-row">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">CM</div>
+          <div>
+            <div class="testimonial-name">Carlos M.</div>
+            <div class="testimonial-specialty">Pectus Excavatum</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Llevaba años con inseguridad por mi pecho hundido. El equipo de ORTOPECTUS me explicó todo el proceso y el resultado fue increíble. Recuperación mucho más rápida de lo esperado."</p>
+        <div class="testimonial-stars">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-header-row">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">LR</div>
+          <div>
+            <div class="testimonial-name">Laura R.</div>
+            <div class="testimonial-specialty">Hiperhidrosis</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"La simpatectomía cambió mi vida completamente. El procedimiento fue ambulatorio, volví al trabajo en 3 días y la hiperhidrosis desapareció por completo. Profesionalismo total."</p>
+        <div class="testimonial-stars">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-header-row">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">MA</div>
+          <div>
+            <div class="testimonial-name">Miguel A.</div>
+            <div class="testimonial-specialty">Trauma Torácico</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Después de un accidente con múltiples fracturas costales, el equipo realizó la fijación con titanio. Me atendieron con rapidez y la recuperación fue sorprendentemente corta."</p>
+        <div class="testimonial-stars">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-header-row">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#a8edea,#fed6e3)">SP</div>
+          <div>
+            <div class="testimonial-name">Sofía P.</div>
+            <div class="testimonial-specialty">Remodelación Costal</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Vine para los injertos costales para mi rinoplastia. El cirujano fue extremadamente preciso y la cicatriz es mínima. Quedé muy satisfecha con todo el proceso."</p>
+        <div class="testimonial-stars">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-header-row">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#ffecd2,#fcb69f)">JL</div>
+          <div>
+            <div class="testimonial-name">Jorge L.</div>
+            <div class="testimonial-specialty">Pectus Carinatum</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Mi hijo tenía pectus carinatum y gracias a la ortesis dinámica de ORTOPECTUS, logramos corrección sin cirugía. El seguimiento fue excelente durante todo el tratamiento."</p>
+        <div class="testimonial-stars">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-up">
+        <div class="testimonial-header-row">
+          <div class="testimonial-avatar" style="background:linear-gradient(135deg,#a1c4fd,#c2e9fb)">VC</div>
+          <div>
+            <div class="testimonial-name">Valentina C.</div>
+            <div class="testimonial-specialty">Síndrome de Poland</div>
+          </div>
+        </div>
+        <p class="testimonial-text">"Toda mi vida me sentí diferente por el síndrome de Poland. La reconstrucción que realizaron fue transformadora — tanto física como emocionalmente. Eternamente agradecida."</p>
+        <div class="testimonial-stars">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── BLOG ── -->
+<section class="section">
+  <div class="blog-header">
+    <span class="section-label" style="justify-content:center">
+      <span class="section-label-dot"></span>
+      Recursos
+    </span>
+    <h2>Información sobre deformidades torácicas</h2>
+  </div>
+  <div class="blog-grid">
+
+    <div class="blog-card fade-up">
+      <div class="blog-img">
+        <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=500&q=80" 
+             alt="Pectus Excavatum"
+             onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'><svg width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><path d=\'M6.08 3.96C4.68 4.36 4 5.68 4 7v5c0 3.31 2.02 6.16 5 7.4\'/><path d=\'M17.92 3.96C19.32 4.36 20 5.68 20 7v5c0 3.31-2.02 6.16-5 7.4\'/><path d=\'M12 2v20\'/></svg></div>'">
+      </div>
+      <div class="blog-content">
+        <span class="blog-tag">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Guía para Pacientes
+        </span>
+        <h3>¿Qué es el Pectus Excavatum y cuándo es el momento de operarse?</h3>
+        <p>Todo lo que necesitas saber sobre la deformidad torácica más común, sus síntomas y las opciones de tratamiento disponibles.</p>
+      </div>
+    </div>
+
+    <div class="blog-card fade-up">
+      <div class="blog-img">
+        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=500&q=80" 
+             alt="Técnica Nuss"
+             onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'><svg width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><circle cx=\'9\' cy=\'13\' r=\'4\'/><path d=\'M10 10l-2-2 5-5 2 2\'/></svg></div>'">
+      </div>
+      <div class="blog-content">
+        <span class="blog-tag">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Técnica Quirúrgica
+        </span>
+        <h3>Técnica de Nuss modificada: qué esperar antes, durante y después</h3>
+        <p>Una guía completa del procedimiento más innovador para la corrección del pectus excavatum con mínima invasión.</p>
+      </div>
+    </div>
+
+    <div class="blog-card fade-up">
+      <div class="blog-img">
+        <img src="https://images.unsplash.com/photo-1631217873436-b0b4c5f0e7c2?w=500&q=80" 
+             alt="Hiperhidrosis"
+             onerror="this.parentElement.innerHTML='<div class=\'blog-img-placeholder\'><svg width=\'40\' height=\'40\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><path d=\'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\'/></svg></div>'">
+      </div>
+      <div class="blog-content">
+        <span class="blog-tag">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Procedimientos
+        </span>
+        <h3>Hiperhidrosis: la solución definitiva con cirugía VATS</h3>
+        <p>Cómo la simpatectomía torácica videoasistida ofrece resultados permanentes en un procedimiento ambulatorio de 45 minutos.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA SECTION ── -->
+<div class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <h2>¿Listo para transformar tu diagnóstico?</h2>
+    <p>Agenda tu valoración con nuestros especialistas en cirugía torácica. Primera consulta de evaluación personalizada.</p>
+    <div class="cta-actions">
+      <a href="mailto:contacto@ortopectus.com" class="btn-white">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Agendar Consulta
+      </a>
+      <a href="tel:+1234567890" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.26h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.02-.87a2 2 0 0 1 2.11-.45c.9.36 1.85.6 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        Llamar Ahora
+      </a>
+    </div>
+    <div class="cta-contacts">
+      <div class="cta-contact-item">
+        <svg class="cta-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        [Dirección Clínica]
+      </div>
+      <div class="cta-contact-item">
+        <svg class="cta-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44 2 2 0 0 1 3.59 1.26h3a2 2 0 0 1 2 1.72c.18.77.43 1.52.7 2.25a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l1.02-.87a2 2 0 0 1 2.11-.45c.73.27 1.48.52 2.25.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        [Teléfono de Contacto]
+      </div>
+      <div class="cta-contact-item">
+        <svg class="cta-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        contacto@ortopectus.com
+      </div>
+      <div class="cta-contact-item">
+        <svg class="cta-contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        Lun–Vie 8am–6pm
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          ORTOPECTUS
+        </a>
+        <p>Clínica Integral y Estética Torácica. Especialistas en el manejo de deformidades torácicas con técnicas de mínima invasión.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Especialidades</h4>
+        <ul>
+          <li><a href="#">Pectus Excavatum</a></li>
+          <li><a href="#">Pectus Carinatum</a></li>
+          <li><a href="#">Síndrome de Poland</a></li>
+          <li><a href="#">Trauma Torácico</a></li>
+          <li><a href="#">Remodelación Costal</a></li>
+          <li><a href="#">Hiperhidrosis</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clínica</h4>
+        <ul>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Nuestro Equipo</a></li>
+          <li><a href="#">Técnicas</a></li>
+          <li><a href="#">Casos Clínicos</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#">Agendar Consulta</a></li>
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">contacto@ortopectus.com</a></li>
+          <li><a href="#">[Teléfono]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ORTOPECTUS. Todos los derechos reservados.</span>
+      <span>Clínica Integral y Estética Torácica</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar shadow on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 2px 24px rgba(0,0,0,0.07)'
+      : 'none';
+  });
+
+  // Intersection Observer - fade-up animations with stagger
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger siblings in same parent
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.fade-up'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 70);
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+  // Stats counter animation
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const text = el.textContent;
+        const num = parseInt(text.replace(/\D/g, ''));
+        const suffix = text.replace(/[\d]/g, '');
+        let start = null;
+        const duration = 1800;
+        const step = (timestamp) => {
+          if (!start) start = timestamp;
+          const progress = Math.min((timestamp - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * num) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        statsObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-num').forEach(el => statsObserver.observe(el));
+</script>
+</body>
+</html>
